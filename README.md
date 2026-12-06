@@ -1,6 +1,6 @@
-# Oxipress (Go edition, experimental)
+# GoPress — prototype: MySQL direct (experimental)
 
-A WordPress 7.1.5–compatible server written in Go, built side by side with the
+This branch of [GoPress](https://github.com/oxipress/gopress) is a small WordPress 7.1.5–compatible server that reads a stock WordPress MySQL/MariaDB database directly. It is written in Go, built side by side with the
 [Rust edition](https://github.com/oxipress/oxipress) so both can be compared
 on the same database, the same URLs and the same compatibility tests. The live
 comparison is on **<https://oxipress.github.io/>**.

@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/oxipress/oxipress-go/internal/phpjson"
-	"github.com/oxipress/oxipress-go/internal/store"
-	"github.com/oxipress/oxipress-go/internal/wp"
+	"github.com/oxipress/gopress/internal/phpjson"
+	"github.com/oxipress/gopress/internal/store"
+	"github.com/oxipress/gopress/internal/wp"
 )
 
 // Register mounts the implemented routes. Everything else under /wp-json/

@@ -1,4 +1,4 @@
-module github.com/oxipress/oxipress-go
+module github.com/oxipress/gopress
 
 go 1.26
 

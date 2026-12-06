@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/oxipress/oxipress-go/internal/rest"
-	"github.com/oxipress/oxipress-go/internal/store"
+	"github.com/oxipress/gopress/internal/rest"
+	"github.com/oxipress/gopress/internal/store"
 )
 
 func main() {

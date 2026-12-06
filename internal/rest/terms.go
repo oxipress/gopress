@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/oxipress/oxipress-go/internal/phpjson"
+	"github.com/oxipress/gopress/internal/phpjson"
 )
 
 type term struct {
