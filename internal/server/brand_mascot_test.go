@@ -11,7 +11,7 @@ import (
 	"wpgo/internal/config"
 )
 
-const stockMarkD = "M14 59C13.2 50 12.6 38 13 28C13.5 15.5 22.6 7 34 7C45.6 7 55 16 55 27C55 38.5 45.6 47 34 47L27.5 47C22.5 47 18.6 50.6 14 59Z"
+const stockMarkD = "M45.25 23.75A15.5 15.5 0 1 0 47.5 34H33.5"
 
 // The login screens animate the mark only when it is the stock Pursae mark: no Hub logo, or a Hub
 // SVG with the same path data in another color. Any other Hub logo keeps today's image.
@@ -39,7 +39,7 @@ func TestBrandStockLogo(t *testing.T) {
 	}
 
 	recolored := `<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M 14,59 C 13.2,50 12.6,38 13,28 C13.5 15.5 22.6 7 34 7C45.6 7 55 16 55 27C55 38.5 45.6 47 34 47L27.5 47C22.5 47 18.6 50.6 14 59Z" fill="none" stroke="#E11D48" stroke-width="4.2"/>
+  <path d="M 45.25,23.75 A 15.5,15.5 0 1 0 47.5,34 H33.5" fill="none" stroke="#E11D48" stroke-width="4.2"/>
   <ellipse cx="30" cy="24.5" rx="3.1" ry="4.1" fill="#E11D48"/><ellipse cx="41.5" cy="24.5" rx="3.1" ry="4.1" fill="#E11D48"/></svg>`
 	write("logo.svg", recolored)
 	if !s.brandStockLogo() {

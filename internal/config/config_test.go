@@ -21,8 +21,9 @@ func TestLoadDefaults(t *testing.T) {
 	if c.Secret != "" || c.WebDir != "" {
 		t.Errorf("Secret and WebDir must stay empty unless set: %+v", c)
 	}
-	if c.HubURL != "https://hub.pursae.com" {
-		t.Errorf("HubURL = %q, want https://hub.pursae.com", c.HubURL)
+	// GoPress: no Manager unless PURSAE_HUB=on.
+	if c.HubURL != "off" || !c.HubOff {
+		t.Errorf("HubURL = %q, HubOff = %v, want the Manager off by default", c.HubURL, c.HubOff)
 	}
 }
 
@@ -35,7 +36,7 @@ func TestLoadTrimsTrailingSlashes(t *testing.T) {
 }
 
 func TestHubOff(t *testing.T) {
-	for v, off := range map[string]bool{"": false, "on": false, "https://x.example": false, "off": true, "OFF": true, " none ": true, "0": true, "false": true, "no": true} {
+	for v, off := range map[string]bool{"": true, "on": false, "1": false, "https://x.example": true, "off": true, "OFF": true, " none ": true, "0": true, "false": true, "no": true} {
 		t.Setenv("PURSAE_HUB", v)
 		c := Load()
 		if c.HubOff != off || (off && c.HubURL != "off") || (!off && c.HubURL == "off") {

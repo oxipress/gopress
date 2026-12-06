@@ -9,9 +9,28 @@ import (
 	"testing"
 )
 
-// TestAboutTeam checks the Team section of About Pursae: four cards with the photos served from the
-// admin's own assets (never hotlinked from pursae.com), the social links opening in a new tab, and the
-// Turkish strings from web/languages/wpgo-tr_TR.json with the names left untranslated.
+// TestAboutCredits checks the Credits section of the About page (GoPress
+// replaced Pursae's team cards with credits to Pursae, WordPress and Oxipress).
+func TestAboutCredits(t *testing.T) {
+	ts, c, _ := newTestServer(t, false)
+	installAndLogin(t, ts, c)
+	code, body, _ := get(t, c, ts.URL+"/wp-admin/about")
+	if code != http.StatusOK {
+		t.Fatalf("about: %d", code)
+	}
+	for _, want := range []string{
+		`<h2 id="gopress-credits-title">Credits</h2>`,
+		`href="https://github.com/pursae/pursae"`, `href="https://wordpress.org/"`, `href="https://github.com/oxipress"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("about page lacks %q", want)
+		}
+	}
+	if strings.Contains(body, "/images/team/") {
+		t.Error("the about page still shows team photos")
+	}
+}
+
 func TestAboutTeam(t *testing.T) {
 	ts, c, srv := newTestServer(t, false)
 	installAndLogin(t, ts, c)

@@ -89,7 +89,7 @@ func Load() Config {
 		SetupToken:           strings.TrimSpace(Env("SETUP_TOKEN")),
 		WebDir:               Env("WEB_DIR"),
 		HubURL:               hubURL(),
-		HubOff:               hubOff(Env("HUB")),
+		HubOff:               hubOffDefault(Env("HUB")),
 		ThemeLibraryDir:      Env("THEME_LIBRARY_DIR"),
 		TrustedProxies:       Env("TRUSTED_PROXIES"),
 		ExposeUsers:          Env("EXPOSE_USERS") == "1",
@@ -191,6 +191,18 @@ func env(key, def string) string {
 }
 
 // hubOff reports whether PURSAE_HUB asks to switch Pursae Manager off.
+// hubOffDefault is GoPress' rule for the Manager: there is no GoPress
+// Manager, so the Pursae Manager (hub.pursae.com) is off unless the
+// environment explicitly turns it on (PURSAE_HUB=on). Nothing leaves the site
+// by default.
+func hubOffDefault(v string) bool {
+	switch strings.ToLower(strings.TrimSpace(v)) {
+	case "on", "1", "true", "yes":
+		return false
+	}
+	return true
+}
+
 func hubOff(v string) bool {
 	switch strings.ToLower(strings.TrimSpace(v)) {
 	case "off", "none", "0", "false", "no":
